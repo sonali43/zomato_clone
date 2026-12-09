@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 from app.model.cart_model import Cart
-from app.schema.cart_schema import CreateCart
+from app.schema.cart_schema import CreateCart,CreatCartItem
 
 class CartRepository:
     
@@ -26,4 +26,13 @@ class CartRepository:
     def get_cart_by_user_id(self,user_id:int):
         cart=self.db_session.query(Cart).filter(Cart.user_id==user_id).all()
         return cart
+    
+    def get_cart_items_by_user_id(db, user_id: int):
+        cart = db.query(Cart).filter(Cart.user_id == user_id).first()
+        if not cart:
+            return []
+
+        cart_items = db.query(CreatCartItem).filter(CreatCartItem.cart_id == cart.id).all()
+        return cart_items
+
     
