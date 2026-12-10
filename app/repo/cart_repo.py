@@ -27,12 +27,12 @@ class CartRepository:
         cart=self.db_session.query(Cart).filter(Cart.user_id==user_id).all()
         return cart
     
-    def get_cart_items_by_user_id(db, user_id: int):
-        cart = db.query(Cart).filter(Cart.user_id == user_id).first()
-        if not cart:
-            return []
+    # def get_cart_items_by_user_id(db, user_id: int):
+    #     cart = db.query(Cart).filter(Cart.user_id == user_id).first()
+    #     if not cart:
+    #         return []
 
-        cart_items = db.query(CreatCartItem).filter(CreatCartItem.cart_id == cart.id).all()
-        return cart_items
+    #     cart_items = db.query(CreatCartItem).filter(CreatCartItem.cart_id == cart.id).all()
+    #     return cart_items
 
     
