@@ -17,7 +17,7 @@ def get_cart_by_user_id(user_id:int,cartservice=Depends(get_cart_service)):
     cart= cartservice.get_cart_by_user_id(user_id)
     return {cart}
 
-# @cart_router.get("/total-bill/{user_id}")
-# def get_total_bill(user_id: int,cart_service=Depends(get_cart_service)):
-#     result = cart_service.get_total_bill(user_id)
-#     return result
+@cart_router.get("/total-bill/{user_id}")
+def get_total_bill(user_id: int,cart_service=Depends(get_cart_service)):
+   result = cart_service.get_total_bill(user_id)
+   return result
